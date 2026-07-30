@@ -1,0 +1,12 @@
+{
+  "ticketCode": "FT-5PM7-04TQ",
+  "valid": false,
+  "status": "INVALID",
+  "saleStatus": "REFUNDED",
+  "eventId": "evt_severas_locas_julio",
+  "eventName": "SEVERAS LOCAS - JULIO",
+  "eventDateId": "cmqlhjcak000904jpskjbdvz9",
+  "startsAt": "2026-07-30T01:00:00.000Z",
+  "ticketTypeName": "General",
+  "checkedInAt": null
+}

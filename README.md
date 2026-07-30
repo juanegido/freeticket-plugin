@@ -20,13 +20,20 @@ its nine milestones are still empty boxes, and they're the last two:
 |---|---|---|
 | **Hito 9** — skill `freeticket-comprar`, the GA 1.0.0 blocker | ⬜ pending | [`agent-skills`](https://github.com/AppFreeticket/agent-skills) ships 2 skills; this one is absent |
 | **Hito 6** — `freeticket-plugin` + `claude-marketplace` | ⬜ pending | both repos return **404** |
+| **Hito 5** + the `mcp-ui B2C` block of **Hito 8** — visual renders | ⬜ every box | nothing in `freeticket-mcp` 0.11.0 |
 
 Hito 9's only dependency — the `public_*` MCP tools and the B2C contract — is
 already ✅ done. So the buyer skill was unblocked and unwritten.
 
-This repo is that skill, written to FreeTicket's own conventions, plus the
-plugin/marketplace scaffolding from Hito 6 that would distribute it. It needs
-**no credentials and no install** — it speaks plain HTTP to the public B2C API.
+This repo builds all three:
+
+- **[`skills/freeticket-comprar/`](./skills/freeticket-comprar/SKILL.md)** — the
+  buyer skill (Hito 9). No credentials, no install: plain HTTP to the public B2C API.
+- **[`.claude-plugin/`](./.claude-plugin)** — plugin + marketplace manifests (Hito 6).
+- **[`mcp-ui/`](./mcp-ui)** — nine `ui://` renders across both brand surfaces,
+  the `withUi` helper, fixtures, 38 tests (Hito 5 + Hito 8). Run
+  `npx tsx scripts/render-previews.ts` and open `preview/` — no MCP server or
+  credentials needed to review it.
 
 ## The bug I found on the way in
 
@@ -131,6 +138,16 @@ skills/freeticket-comprar/
   references/
     api.md             # verified contract + the city bug + the traps
     copy.md            # neutral-Spanish buyer copy templates
+mcp-ui/                # Hito 5 + Hito 8 — see mcp-ui/README.md
+  src/ui/
+    tokens.ts          # design.md tokens, both surfaces, single source
+    shell.ts           # self-contained document shell
+    format.ts          # COP whole units + IANA-zone dates
+    with-ui.ts         # withUi(): attaches ui:// without touching the payload
+    renders/           # 7 render modules, 9 states
+  fixtures/            # fixed payloads (provenance documented)
+  preview/             # committed HTML + gallery — open, no toolchain
+  test/                # 38 tests: snapshots + design.md invariants
 findings/
   repro-city-filter.sh # standalone, read-only repro
   CONTRACT-GAPS-rows.md# drop-in rows for their ledger

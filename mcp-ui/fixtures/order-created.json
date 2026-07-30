@@ -1,0 +1,8 @@
+{
+  "orderId": "ord_cmqz8t4vb000204jl5xhd3k91",
+  "reference": "FT-2026-004311",
+  "status": "pending",
+  "total": 100000,
+  "currency": "COP",
+  "checkoutUrl": "https://www.mercadopago.com.co/checkout/v1/redirect?pref_id=EJEMPLO-NO-REAL"
+}

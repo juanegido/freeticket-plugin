@@ -1,0 +1,19 @@
+{
+  "name": "freeticket-mcp-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "mcp-ui renders for @freeticket/mcp (ROADMAP-AI-FIRST hito 5 + hito 8). Standalone review harness — delete this file when merging src/ui/ into freeticket-mcp.",
+  "license": "MIT",
+  "scripts": {
+    "preview": "tsx scripts/render-previews.ts",
+    "serve": "python3 -m http.server -d preview 8080",
+    "test": "vitest run",
+    "test:update": "vitest run -u"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.9"
+  }
+}

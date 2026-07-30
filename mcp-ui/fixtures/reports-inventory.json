@@ -1,0 +1,54 @@
+[
+  {
+    "eventId": "evt_severas_locas_julio",
+    "eventName": "SEVERAS LOCAS - JULIO",
+    "eventStatus": "PUBLISHED",
+    "eventDateId": "cmqlhjcak000904jpskjbdvz9",
+    "startsAt": "2026-07-30T01:00:00.000Z",
+    "ticketTypeId": "cmqlhjcay000a04jp5bwb1n1r",
+    "ticketTypeName": "General",
+    "capacity": 120,
+    "sold": 18,
+    "reserved": 3,
+    "available": 99
+  },
+  {
+    "eventId": "evt_que_hputa_terapia_julio",
+    "eventName": "¡QUÉ HPUTA TERAPIA! - JULIO",
+    "eventStatus": "PUBLISHED",
+    "eventDateId": "evd_qht_julio_01",
+    "startsAt": "2026-07-30T01:00:00.000Z",
+    "ticketTypeId": "tt_qht_general",
+    "ticketTypeName": "General",
+    "capacity": 150,
+    "sold": 142,
+    "reserved": 5,
+    "available": 3
+  },
+  {
+    "eventId": "evt_rumbo_al_especial_cucuta",
+    "eventName": "RUMBO AL ESPECIAL  CUCUTA",
+    "eventStatus": "SOLD_OUT",
+    "eventDateId": "evd_rae_cucuta_01",
+    "startsAt": "2026-07-30T01:00:00.000Z",
+    "ticketTypeId": "tt_rae_general",
+    "ticketTypeName": "General",
+    "capacity": 200,
+    "sold": 200,
+    "reserved": 0,
+    "available": 0
+  },
+  {
+    "eventId": "evt_final_los_rookies_2026",
+    "eventName": "FINAL LOS ROOKIES 2026",
+    "eventStatus": "DRAFT",
+    "eventDateId": "evd_rookies_final",
+    "startsAt": "2026-07-31T01:00:00.000Z",
+    "ticketTypeId": "tt_rookies_preventa",
+    "ticketTypeName": "Preventa miembros",
+    "capacity": 80,
+    "sold": 12,
+    "reserved": 0,
+    "available": 68
+  }
+]

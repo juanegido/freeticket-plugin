@@ -1,0 +1,16 @@
+{
+  "operation": "sales_refund",
+  "verb": "reembolsar",
+  "resourceKind": "Venta",
+  "resourceLabel": "FT-2026-004182 — 4 entradas",
+  "resourceId": "sal_cmqz7f2xk000104jl8bqe1w20",
+  "consequences": [
+    "Se devuelven $200.000 COP al comprador por Mercado Pago.",
+    "Las 4 entradas quedan anuladas: sus códigos QR dejan de servir en la puerta.",
+    "Los 4 lugares vuelven al cupo disponible de la función del 29 de julio.",
+    "La venta pasa a REFUNDED y sale del cálculo de ingresos del período.",
+    "El comprador recibe el aviso en el correo de la compra."
+  ],
+  "amount": { "value": 200000, "currency": "COP" },
+  "irreversible": true
+}

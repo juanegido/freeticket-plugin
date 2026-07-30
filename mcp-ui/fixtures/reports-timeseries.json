@@ -1,0 +1,16 @@
+[
+  { "bucket": "2026-07-16", "revenue": 1450000, "ticketsSold": 29, "salesCount": 21 },
+  { "bucket": "2026-07-17", "revenue": 900000, "ticketsSold": 18, "salesCount": 14 },
+  { "bucket": "2026-07-18", "revenue": 2300000, "ticketsSold": 46, "salesCount": 33 },
+  { "bucket": "2026-07-19", "revenue": 3150000, "ticketsSold": 63, "salesCount": 44 },
+  { "bucket": "2026-07-20", "revenue": 1100000, "ticketsSold": 22, "salesCount": 17 },
+  { "bucket": "2026-07-21", "revenue": 750000, "ticketsSold": 15, "salesCount": 12 },
+  { "bucket": "2026-07-22", "revenue": 1850000, "ticketsSold": 37, "salesCount": 26 },
+  { "bucket": "2026-07-23", "revenue": 2600000, "ticketsSold": 52, "salesCount": 38 },
+  { "bucket": "2026-07-24", "revenue": 4050000, "ticketsSold": 81, "salesCount": 57 },
+  { "bucket": "2026-07-25", "revenue": 3300000, "ticketsSold": 66, "salesCount": 48 },
+  { "bucket": "2026-07-26", "revenue": 1950000, "ticketsSold": 39, "salesCount": 29 },
+  { "bucket": "2026-07-27", "revenue": 850000, "ticketsSold": 17, "salesCount": 13 },
+  { "bucket": "2026-07-28", "revenue": 1500000, "ticketsSold": 30, "salesCount": 22 },
+  { "bucket": "2026-07-29", "revenue": 2100000, "ticketsSold": 42, "salesCount": 31 }
+]

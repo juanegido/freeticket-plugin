@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "rumbo-al-especial-cucuta",
+    "name": "RUMBO AL ESPECIAL  CUCUTA",
+    "description": "Sumerce acompáñeme a buscar la mejor rutina de cómo y por qué se me acabó el matrimonio, buscando siempre desde el amor y el respeto la risa de todos !!!",
+    "coverImageUrl": "https://wfcsrawyrduewoblqdfy.supabase.co/storage/v1/object/public/event-media/orgs/cmrfo6kby000104jle2gzytv4/library/582a81117429171b5c277f65c1968c45d2fa23004b6e1330be48c46a96a8b9b2.webp",
+    "city": "Cúcuta",
+    "nextDate": "2026-07-30T01:00:00.000Z",
+    "priceFrom": 50000,
+    "currency": "COP"
+  },
+  {
+    "slug": "severas-locas-julio",
+    "name": "SEVERAS LOCAS - JULIO",
+    "description": "Diego Mateus presenta: se ve ras locas. Actualidad sin anestesia. Un show de comedia sobre las noticias de actualidad de la semana anterior.",
+    "coverImageUrl": "https://wfcsrawyrduewoblqdfy.supabase.co/storage/v1/object/public/event-media/orgs/cmql17bu8000004jof98i26tj/library/4b8c8e87da6a9de133ebe6c779b1276bc2a7f9ed1f262f61077239ec2c1f830a.jpg",
+    "city": "Bogotá",
+    "nextDate": "2026-07-30T01:00:00.000Z",
+    "priceFrom": 50000,
+    "currency": "COP"
+  },
+  {
+    "slug": "que-hputa-terapia-julio",
+    "name": "¡QUÉ HPUTA TERAPIA! - JULIO",
+    "description": "El señor Edwin Castiblanco Bart, la persona menos indicada para ser consejero, hoy se convierte en guía espiritual del público.",
+    "coverImageUrl": "https://wfcsrawyrduewoblqdfy.supabase.co/storage/v1/object/public/event-media/orgs/cmql17bu8000004jof98i26tj/library/d1bb6e4ab469385c4616b65c4d462f75926a870953e740c32739848188a56080.jpg",
+    "city": "Bogotá",
+    "nextDate": "2026-07-30T01:00:00.000Z",
+    "priceFrom": 50000,
+    "currency": "COP"
+  }
+]

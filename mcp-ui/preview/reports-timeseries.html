@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingresos por período</title>
+<style>:root{
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --glow-yellow: 0 0 24px -4px #ffd10266, 0 0 8px -2px #ffd10240;
+  --glow-teal:   0 0 24px -4px #1ebbb266, 0 0 8px -2px #1ebbb240;
+  --glow-purple: 0 0 24px -4px #5615c166, 0 0 8px -2px #5615c140;
+
+  /* Series de datos. design.md: usar SIEMPRE estos, no inventar por serie. */
+  --chart-1: #ffd102;
+  --chart-2: #1ebbb2;
+  --chart-3: #5615c1;
+  --chart-4: #ff4d2e;
+  --chart-5: #999999;
+
+  /* Dominios de negocio — usar por significado, no por apariencia. */
+  --tickets: #1ebbb2;
+  --tickets-foreground: #070707;
+  --membresias: #5615c1;
+  --membresias-foreground: #ffffff;
+  --live: #ff4d2e;
+  --live-foreground: #ffffff;
+
+  --font-sans: Archivo, "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --background: #ffffff;
+  --foreground: #070707;
+  --card: #ffffff;
+  --muted: #f5f5f5;
+  --muted-foreground: #717182;
+  --border: #e0e0e0;
+  --input: #f7f7f7;
+  --primary: #ffd102;
+  --primary-foreground: #070707;
+  --accent: #ffd102;
+  --accent-foreground: #070707;
+  --ring: #ffd102;
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:20px;
+  background:var(--background);color:var(--foreground);
+  font-family:var(--font-sans);font-size:1rem;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-0.02em;line-height:.95}
+h1{font-size:clamp(1.35rem,4vw,1.75rem)}
+h2{font-size:1rem;letter-spacing:-0.01em;line-height:1.2}
+p{margin:0}
+.wrap{max-width:960px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:18px}
+.sub{color:var(--muted-foreground);font-size:.8125rem}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* Cards: rounded-lg (20px). Nunca pill. */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:16px;
+}
+.grid{display:grid;gap:12px}
+@media(min-width:560px){.grid.c2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:760px){.grid.c4{grid-template-columns:repeat(4,1fr)}}
+
+/* Stat tile — hero number. Sin plot, así que sin hover. */
+.tile .label{
+  font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--muted-foreground);font-weight:600;
+}
+.tile .value{
+  font-family:var(--font-mono);font-weight:700;
+  font-size:clamp(1.5rem,5vw,2rem);line-height:1.1;letter-spacing:-0.02em;
+  margin-top:6px;font-variant-numeric:tabular-nums;
+}
+.tile .foot{margin-top:4px;font-size:.75rem;color:var(--muted-foreground)}
+
+/* Badges/tags: pill. Colorean por dominio de negocio. */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px;border-radius:9999px;
+  font-size:.6875rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  white-space:nowrap;
+}
+.badge.tickets{background:var(--tickets);color:var(--tickets-foreground)}
+.badge.membresias{background:var(--membresias);color:var(--membresias-foreground)}
+.badge.live{background:var(--live);color:var(--live-foreground)}
+.badge.bad{background:var(--destructive);color:var(--destructive-foreground)}
+.badge.neutral{background:var(--muted);color:var(--muted-foreground);border:1px solid var(--border)}
+.badge svg{width:12px;height:12px;flex:none}
+
+/* Botón sólido: pill + glow en hover. 44px de target táctil. */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 22px;border:0;border-radius:9999px;
+  font-family:inherit;font-size:.9375rem;font-weight:700;cursor:pointer;
+  text-decoration:none;
+  background:var(--primary);color:var(--primary-foreground);
+  transition:box-shadow var(--dur-base) var(--ease),transform var(--dur-fast) var(--ease-spring);
+}
+.btn:hover{box-shadow:var(--glow-yellow)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.btn.teal{background:var(--tickets);color:var(--tickets-foreground)}
+.btn.teal:hover{box-shadow:var(--glow-teal)}
+
+/* Chart shell — lo ancho scrollea acá, no en el body. */
+.plot{overflow-x:auto;overscroll-behavior-x:contain}
+svg.chart{display:block;width:100%;height:auto;min-width:280px}
+svg.chart .grid-line{stroke:var(--border);stroke-width:1}
+svg.chart .axis{fill:var(--muted-foreground);font-size:10px;font-family:var(--font-mono)}
+svg.chart .mark{transition:opacity var(--dur-fast) var(--ease)}
+svg.chart:hover .mark{opacity:.45}
+svg.chart .mark:hover,svg.chart .mark:focus-visible{opacity:1;outline:none}
+svg.chart .mark-label{
+  fill:var(--foreground);font-size:10px;font-weight:700;
+  font-family:var(--font-mono);pointer-events:none;
+}
+
+/* Leyenda: presente siempre con >=2 series. La identidad nunca es solo color. */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.75rem}
+.legend .item{display:inline-flex;align-items:center;gap:7px;color:var(--muted-foreground)}
+.legend .swatch{width:10px;height:10px;border-radius:3px;flex:none}
+
+/* Barra apilada: 2px de gap de superficie entre segmentos (mark spec). */
+.stack{display:flex;height:16px;border-radius:9999px;overflow:hidden;background:var(--muted);gap:2px}
+.stack span{display:block;height:100%}
+
+/* Vista tabla — el relief obligatorio cuando el fill queda bajo 3:1. */
+details.data{margin-top:14px}
+details.data summary{
+  cursor:pointer;font-size:.75rem;color:var(--muted-foreground);
+  padding:8px 0;min-height:32px;
+}
+details.data summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.8125rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+th{font-size:.6875rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-foreground)}
+td.num,th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+.rows{display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
+.hint{
+  margin-top:14px;padding:11px 14px;border-radius:var(--radius-md);
+  background:var(--muted);color:var(--muted-foreground);font-size:.8125rem;
+}
+.hint strong{color:var(--foreground)}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head><body><div class="wrap"><div class="head">
+<h1>Ingresos por período</h1>
+<span class="sub">14 buckets · pico 24 de jul</span>
+</div>
+<div class="card">
+<div class="plot">
+<svg class="chart" viewBox="0 0 760 240" role="img" aria-label="Ingresos por período. Máximo 4,1 M.">
+<line class="grid-line" x1="52" y1="212.0" x2="744" y2="212.0"/>
+<text class="axis" x="44" y="215.5" text-anchor="end">0</text><line class="grid-line" x1="52" y1="118.0" x2="744" y2="118.0"/>
+<text class="axis" x="44" y="121.5" text-anchor="end">2 M</text><line class="grid-line" x1="52" y1="24.0" x2="744" y2="24.0"/>
+<text class="axis" x="44" y="27.5" text-anchor="end">4,1 M</text>
+<line class="grid-line" x1="52" y1="212" x2="744" y2="212"/>
+<path class="mark" tabindex="0" fill="var(--chart-1)" d="M61.39142857142857 212 V148.69135802469134 Q61.39142857142857 144.69135802469134 65.39142857142858 144.69135802469134 H88.03714285714285 Q92.03714285714285 144.69135802469134 92.03714285714285 148.69135802469134 V212 Z"><title>16 de jul · 1.450.000 · 29 entradas · 21 ventas</title></path><text class="axis" x="76.7" y="228.0" text-anchor="middle">16 de jul</text><path class="mark" tabindex="0" fill="var(--chart-1)" d="M110.82000000000001 212 V174.22222222222223 Q110.82000000000001 170.22222222222223 114.82000000000001 170.22222222222223 H137.46571428571428 Q141.46571428571428 170.22222222222223 141.46571428571428 174.22222222222223 V212 Z"><title>17 de jul · 900.000 · 18 entradas · 14 ventas</title></path><path class="mark" tabindex="0" fill="var(--chart-1)" d="M160.24857142857144 212 V109.23456790123457 Q160.24857142857144 105.23456790123457 164.24857142857144 105.23456790123457 H186.89428571428573 Q190.89428571428573 105.23456790123457 190.89428571428573 109.23456790123457 V212 Z"><title>18 de jul · 2.300.000 · 46 entradas · 33 ventas</title></path><text class="axis" x="175.6" y="228.0" text-anchor="middle">18 de jul</text><path class="mark" tabindex="0" fill="var(--chart-1)" d="M209.67714285714285 212 V69.77777777777777 Q209.67714285714285 65.77777777777777 213.67714285714285 65.77777777777777 H236.32285714285715 Q240.32285714285715 65.77777777777777 240.32285714285715 69.77777777777777 V212 Z"><title>19 de jul · 3.150.000 · 63 entradas · 44 ventas</title></path><path class="mark" tabindex="0" fill="var(--chart-1)" d="M259.10571428571427 212 V164.93827160493828 Q259.10571428571427 160.93827160493828 263.10571428571427 160.93827160493828 H285.75142857142856 Q289.75142857142856 160.93827160493828 289.75142857142856 164.93827160493828 V212 Z"><title>20 de jul · 1.100.000 · 22 entradas · 17 ventas</title></path><text class="axis" x="274.4" y="228.0" text-anchor="middle">20 de jul</text><path class="mark" tabindex="0" fill="var(--chart-1)" d="M308.5342857142857 212 V181.1851851851852 Q308.5342857142857 177.1851851851852 312.5342857142857 177.1851851851852 H335.18 Q339.18 177.1851851851852 339.18 181.1851851851852 V212 Z"><title>21 de jul · 750.000 · 15 entradas · 12 ventas</title></path><path class="mark" tabindex="0" fill="var(--chart-1)" d="M357.9628571428571 212 V130.12345679012344 Q357.9628571428571 126.12345679012346 361.9628571428571 126.12345679012346 H384.6085714285714 Q388.6085714285714 126.12345679012346 388.6085714285714 130.12345679012344 V212 Z"><title>22 de jul · 1.850.000 · 37 entradas · 26 ventas</title></path><text class="axis" x="373.3" y="228.0" text-anchor="middle">22 de jul</text><path class="mark" tabindex="0" fill="var(--chart-1)" d="M407.39142857142855 212 V95.30864197530865 Q407.39142857142855 91.30864197530865 411.39142857142855 91.30864197530865 H434.03714285714284 Q438.03714285714284 91.30864197530865 438.03714285714284 95.30864197530865 V212 Z"><title>23 de jul · 2.600.000 · 52 entradas · 38 ventas</title></path><path class="mark" tabindex="0" fill="var(--chart-1)" d="M456.82 212 V28 Q456.82 24 460.82 24 H483.4657142857143 Q487.4657142857143 24 487.4657142857143 28 V212 Z"><title>24 de jul · 4.050.000 · 81 entradas · 57 ventas</title></path><text class="mark-label" x="472.1" y="17.0" text-anchor="middle">4,1 M</text><text class="axis" x="472.1" y="228.0" text-anchor="middle">24 de jul</text><path class="mark" tabindex="0" fill="var(--chart-1)" d="M506.24857142857144 212 V62.814814814814824 Q506.24857142857144 58.814814814814824 510.24857142857144 58.814814814814824 H532.8942857142857 Q536.8942857142857 58.814814814814824 536.8942857142857 62.814814814814824 V212 Z"><title>25 de jul · 3.300.000 · 66 entradas · 48 ventas</title></path><path class="mark" tabindex="0" fill="var(--chart-1)" d="M555.6771428571429 212 V125.4814814814815 Q555.6771428571429 121.4814814814815 559.6771428571429 121.4814814814815 H582.3228571428572 Q586.3228571428572 121.4814814814815 586.3228571428572 125.4814814814815 V212 Z"><title>26 de jul · 1.950.000 · 39 entradas · 29 ventas</title></path><text class="axis" x="571.0" y="228.0" text-anchor="middle">26 de jul</text><path class="mark" tabindex="0" fill="var(--chart-1)" d="M605.1057142857144 212 V176.5432098765432 Q605.1057142857144 172.5432098765432 609.1057142857144 172.5432098765432 H631.7514285714286 Q635.7514285714286 172.5432098765432 635.7514285714286 176.5432098765432 V212 Z"><title>27 de jul · 850.000 · 17 entradas · 13 ventas</title></path><path class="mark" tabindex="0" fill="var(--chart-1)" d="M654.5342857142857 212 V146.37037037037038 Q654.5342857142857 142.37037037037038 658.5342857142857 142.37037037037038 H681.18 Q685.18 142.37037037037038 685.18 146.37037037037038 V212 Z"><title>28 de jul · 1.500.000 · 30 entradas · 22 ventas</title></path><text class="axis" x="669.9" y="228.0" text-anchor="middle">28 de jul</text><path class="mark" tabindex="0" fill="var(--chart-1)" d="M703.9628571428572 212 V118.51851851851852 Q703.9628571428572 114.51851851851852 707.9628571428572 114.51851851851852 H730.6085714285714 Q734.6085714285714 114.51851851851852 734.6085714285714 118.51851851851852 V212 Z"><title>29 de jul · 2.100.000 · 42 entradas · 31 ventas</title></path><text class="mark-label" x="719.3" y="107.5" text-anchor="middle">2,1 M</text>
+</svg>
+</div>
+<details class="data" open><summary>Ver datos — incluye entradas y ventas, que no van en el eje</summary>
+<div class="tblwrap"><table>
+<thead><tr><th>Bucket</th><th class="num">Ingresos</th><th class="num">Entradas</th><th class="num">Ventas</th></tr></thead>
+<tbody><tr><td class="mono">16 de jul</td><td class="num">1,5 M</td><td class="num">29</td><td class="num">21</td></tr><tr><td class="mono">17 de jul</td><td class="num">900 k</td><td class="num">18</td><td class="num">14</td></tr><tr><td class="mono">18 de jul</td><td class="num">2,3 M</td><td class="num">46</td><td class="num">33</td></tr><tr><td class="mono">19 de jul</td><td class="num">3,2 M</td><td class="num">63</td><td class="num">44</td></tr><tr><td class="mono">20 de jul</td><td class="num">1,1 M</td><td class="num">22</td><td class="num">17</td></tr><tr><td class="mono">21 de jul</td><td class="num">750 k</td><td class="num">15</td><td class="num">12</td></tr><tr><td class="mono">22 de jul</td><td class="num">1,9 M</td><td class="num">37</td><td class="num">26</td></tr><tr><td class="mono">23 de jul</td><td class="num">2,6 M</td><td class="num">52</td><td class="num">38</td></tr><tr><td class="mono">24 de jul</td><td class="num">4,1 M</td><td class="num">81</td><td class="num">57</td></tr><tr><td class="mono">25 de jul</td><td class="num">3,3 M</td><td class="num">66</td><td class="num">48</td></tr><tr><td class="mono">26 de jul</td><td class="num">2 M</td><td class="num">39</td><td class="num">29</td></tr><tr><td class="mono">27 de jul</td><td class="num">850 k</td><td class="num">17</td><td class="num">13</td></tr><tr><td class="mono">28 de jul</td><td class="num">1,5 M</td><td class="num">30</td><td class="num">22</td></tr><tr><td class="mono">29 de jul</td><td class="num">2,1 M</td><td class="num">42</td><td class="num">31</td></tr></tbody>
+<tfoot><tr><th>Total</th><th class="num">27,9 M</th><th class="num">557</th><th class="num">405</th></tr></tfoot>
+</table></div></details>
+</div></div></body></html>

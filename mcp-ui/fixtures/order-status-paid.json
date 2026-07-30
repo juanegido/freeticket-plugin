@@ -1,0 +1,11 @@
+{
+  "orderId": "ord_cmqz8t4vb000204jl5xhd3k91",
+  "reference": "FT-2026-004311",
+  "status": "paid",
+  "total": 100000,
+  "currency": "COP",
+  "tickets": [
+    { "ticketCode": "FT-8KQ2-19MC", "ticketTypeName": "General" },
+    { "ticketCode": "FT-8KQ2-19MD", "ticketTypeName": "General" }
+  ]
+}
