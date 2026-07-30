@@ -1,0 +1,21 @@
+{
+  "name": "freeticket",
+  "version": "0.1.0",
+  "description": "Operate and buy on FreeTicket from your agent — the freeticket-comprar buyer skill (public B2C API, no credentials) plus the MCP server wiring for the B2B/admin contracts.",
+  "author": {
+    "name": "Pablo Egido",
+    "url": "https://github.com/juanegido"
+  },
+  "homepage": "https://appfreeticket.com",
+  "repository": "https://github.com/juanegido/freeticket-plugin",
+  "license": "MIT",
+  "keywords": [
+    "freeticket",
+    "ticketing",
+    "latam",
+    "colombia",
+    "mcp",
+    "agentic-commerce",
+    "b2c"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "freeticket": {
+      "command": "npx",
+      "args": ["-y", "@freeticket/mcp"],
+      "env": {}
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "freeticket-marketplace",
+  "owner": {
+    "name": "Pablo Egido",
+    "url": "https://github.com/juanegido"
+  },
+  "metadata": {
+    "description": "Claude Code marketplace for FreeTicket agent tooling — buyer (B2C) and organizer (B2B) surfaces.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "freeticket",
+      "source": "./",
+      "description": "FreeTicket for agents: buy tickets via the public B2C API, and operate a workspace via the MCP server.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Pablo Egido"
+      },
+      "keywords": [
+        "freeticket",
+        "ticketing",
+        "latam",
+        "mcp"
+      ]
+    }
+  ]
+}
