@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La LogIA · ronda 2</title>
+<style>:root{
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --glow-yellow: 0 0 24px -4px #ffd10266, 0 0 8px -2px #ffd10240;
+  --glow-teal:   0 0 24px -4px #1ebbb266, 0 0 8px -2px #1ebbb240;
+  --glow-purple: 0 0 24px -4px #5615c166, 0 0 8px -2px #5615c140;
+
+  /* Series de datos. design.md: usar SIEMPRE estos, no inventar por serie. */
+  --chart-1: #ffd102;
+  --chart-2: #1ebbb2;
+  --chart-3: #5615c1;
+  --chart-4: #ff4d2e;
+  --chart-5: #999999;
+
+  /* Dominios de negocio — usar por significado, no por apariencia. */
+  --tickets: #1ebbb2;
+  --tickets-foreground: #070707;
+  --membresias: #5615c1;
+  --membresias-foreground: #ffffff;
+  --live: #ff4d2e;
+  --live-foreground: #ffffff;
+
+  --font-sans: Archivo, "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --background: #070707;
+  --foreground: #ffffff;
+  --card: #17181b;
+  --muted: #17181b;
+  --muted-foreground: #999999;
+  --border: #26272b;
+  --input: #17181b;
+  --primary: #ffd102;
+  --primary-foreground: #070707;
+  --accent: #1ebbb2;
+  --accent-foreground: #070707;
+  --ring: #1ebbb2;
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:20px;
+  background:var(--background);color:var(--foreground);
+  font-family:var(--font-sans);font-size:1rem;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-0.02em;line-height:.95}
+h1{font-size:clamp(1.35rem,4vw,1.75rem)}
+h2{font-size:1rem;letter-spacing:-0.01em;line-height:1.2}
+p{margin:0}
+.wrap{max-width:960px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:18px}
+.sub{color:var(--muted-foreground);font-size:.8125rem}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* Cards: rounded-lg (20px). Nunca pill. */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:16px;
+}
+.grid{display:grid;gap:12px}
+@media(min-width:560px){.grid.c2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:760px){.grid.c4{grid-template-columns:repeat(4,1fr)}}
+
+/* Stat tile — hero number. Sin plot, así que sin hover. */
+.tile .label{
+  font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--muted-foreground);font-weight:600;
+}
+.tile .value{
+  font-family:var(--font-mono);font-weight:700;
+  font-size:clamp(1.5rem,5vw,2rem);line-height:1.1;letter-spacing:-0.02em;
+  margin-top:6px;font-variant-numeric:tabular-nums;
+}
+.tile .foot{margin-top:4px;font-size:.75rem;color:var(--muted-foreground)}
+
+/* Badges/tags: pill. Colorean por dominio de negocio. */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px;border-radius:9999px;
+  font-size:.6875rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  white-space:nowrap;
+}
+.badge.tickets{background:var(--tickets);color:var(--tickets-foreground)}
+.badge.membresias{background:var(--membresias);color:var(--membresias-foreground)}
+.badge.live{background:var(--live);color:var(--live-foreground)}
+.badge.bad{background:var(--destructive);color:var(--destructive-foreground)}
+.badge.neutral{background:var(--muted);color:var(--muted-foreground);border:1px solid var(--border)}
+.badge svg{width:12px;height:12px;flex:none}
+
+/* Botón sólido: pill + glow en hover. 44px de target táctil. */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 22px;border:0;border-radius:9999px;
+  font-family:inherit;font-size:.9375rem;font-weight:700;cursor:pointer;
+  text-decoration:none;
+  background:var(--primary);color:var(--primary-foreground);
+  transition:box-shadow var(--dur-base) var(--ease),transform var(--dur-fast) var(--ease-spring);
+}
+.btn:hover{box-shadow:var(--glow-yellow)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.btn.teal{background:var(--tickets);color:var(--tickets-foreground)}
+.btn.teal:hover{box-shadow:var(--glow-teal)}
+
+/* Chart shell — lo ancho scrollea acá, no en el body. */
+.plot{overflow-x:auto;overscroll-behavior-x:contain}
+svg.chart{display:block;width:100%;height:auto;min-width:280px}
+svg.chart .grid-line{stroke:var(--border);stroke-width:1}
+svg.chart .axis{fill:var(--muted-foreground);font-size:10px;font-family:var(--font-mono)}
+svg.chart .mark{transition:opacity var(--dur-fast) var(--ease)}
+svg.chart:hover .mark{opacity:.45}
+svg.chart .mark:hover,svg.chart .mark:focus-visible{opacity:1;outline:none}
+svg.chart .mark-label{
+  fill:var(--foreground);font-size:10px;font-weight:700;
+  font-family:var(--font-mono);pointer-events:none;
+}
+
+/* Leyenda: presente siempre con >=2 series. La identidad nunca es solo color. */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.75rem}
+.legend .item{display:inline-flex;align-items:center;gap:7px;color:var(--muted-foreground)}
+.legend .swatch{width:10px;height:10px;border-radius:3px;flex:none}
+
+/* Barra apilada: 2px de gap de superficie entre segmentos (mark spec). */
+.stack{display:flex;height:16px;border-radius:9999px;overflow:hidden;background:var(--muted);gap:2px}
+.stack span{display:block;height:100%}
+
+/* Vista tabla — el relief obligatorio cuando el fill queda bajo 3:1. */
+details.data{margin-top:14px}
+details.data summary{
+  cursor:pointer;font-size:.75rem;color:var(--muted-foreground);
+  padding:8px 0;min-height:32px;
+}
+details.data summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.8125rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+th{font-size:.6875rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-foreground)}
+td.num,th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+.rows{display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
+.hint{
+  margin-top:14px;padding:11px 14px;border-radius:var(--radius-md);
+  background:var(--muted);color:var(--muted-foreground);font-size:.8125rem;
+}
+.hint strong{color:var(--foreground)}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head><body><div class="wrap"><style>
+.hdr{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:16px}
+.mark{font-weight:900;letter-spacing:-0.03em;font-size:clamp(1.5rem,5vw,2rem);line-height:1}
+.mark span{color:var(--accent)}
+.line{
+  margin:0 0 18px;padding:14px 16px;border-radius:var(--radius-md);
+  background:var(--muted);border-left:3px solid var(--accent);
+  font-size:1rem;line-height:1.45;font-style:italic;
+}
+.dq{
+  margin:0 0 18px;padding:14px 16px;border-radius:var(--radius-md);
+  background:var(--muted);border-left:3px solid var(--destructive);
+  display:flex;gap:11px;align-items:flex-start;font-size:.9375rem;line-height:1.45;
+}
+.dq span.i{width:17px;height:17px;flex:none;margin-top:2px;color:var(--destructive)}
+.axes{display:grid;gap:13px}
+.axis .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.axis .name{font-weight:700;font-size:.9375rem}
+.axis .val{font-family:var(--font-mono);font-weight:700;font-size:.875rem;color:var(--muted-foreground)}
+.axis .track{
+  margin-top:6px;height:8px;border-radius:9999px;background:var(--muted);
+  display:flex;gap:2px;overflow:hidden;
+}
+.axis .track i{flex:1;display:block;background:var(--border)}
+.axis .track i.on{background:var(--accent)}
+.axis .why{margin-top:5px;font-size:.8125rem;color:var(--muted-foreground);line-height:1.4}
+.total{
+  margin-top:20px;padding-top:16px;border-top:1px solid var(--border);
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;
+}
+.total .n{font-family:var(--font-mono);font-weight:700;font-size:clamp(1.75rem,7vw,2.5rem);letter-spacing:-0.03em;line-height:1}
+.total .n small{font-size:.875rem;color:var(--muted-foreground);font-weight:400;letter-spacing:0}
+.verdict{margin-top:16px;font-size:1rem;line-height:1.5}
+.keep{margin-top:12px}
+.keep ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px;font-size:.875rem;color:var(--muted-foreground)}
+.keep ul strong{color:var(--foreground);font-weight:600}
+</style>
+<div class="hdr">
+<h1>La Log<span style="color:var(--accent)">IA</span></h1>
+<span class="sub">Ronda 2</span>
+<span class="badge neutral" style="margin-left:auto">Exhibición · sin premio</span>
+</div>
+
+<p class="line">Tú me hablas de mi playlist de 2019 y llevas toda la conversación recomendándome el mismo show con distinto nombre.</p>
+
+<div class="card">
+<div class="axes"><div class="axis">
+<div class="top"><span class="name">Especificidad</span><span class="val">4/4</span></div>
+<div class="track" role="img" aria-label="Especificidad: 4 de 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<div class="why">Usaste mi línea exacta y la volviste evidencia. Eso es ver el material.</div>
+</div><div class="axis">
+<div class="top"><span class="name">Giro</span><span class="val">3/4</span></div>
+<div class="track" role="img" aria-label="Giro: 3 de 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div>
+<div class="why">Buen reencuadre: de mi burla a mi repertorio. Le faltó medio grado para doler.</div>
+</div><div class="axis">
+<div class="top"><span class="name">Economía</span><span class="val">3/4</span></div>
+<div class="track" role="img" aria-label="Economía: 3 de 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div>
+<div class="why">Una línea, sin grasa. Sobraba el &quot;toda la conversación&quot;.</div>
+</div><div class="axis">
+<div class="top"><span class="name">Callback</span><span class="val">4/4</span></div>
+<div class="track" role="img" aria-label="Callback: 4 de 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<div class="why">Recogiste lo de 2019 dos rondas después. Eso es lo que separa a los que van a La Logia de los que la ven.</div>
+</div><div class="axis">
+<div class="top"><span class="name">Cariño</span><span class="val">2/4</span></div>
+<div class="track" role="img" aria-label="Cariño: 2 de 4"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div>
+<div class="why">Se sintió más defensa que homenaje. El formato pide bullying con afecto, no con escudo.</div>
+</div></div>
+<div class="total">
+<span class="mark">Puntaje</span>
+<span class="n">16<small> / 20</small></span>
+</div>
+</div>
+
+<p class="verdict">16/20 y me pegaste con mi propio material. Te queda una ronda si la quieres, pero con 16 ya te ganaste que deje de recomendarte cosas y te diga la verdad: esto es lo tuyo.</p>
+
+<div class="card" style="margin-top:18px">
+<h2>LA LOGIA</h2>
+<div class="facts" style="display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px">
+<span class="badge neutral">Bogotá</span>
+<span class="sub mono">sáb, 29 de ago, 9:00 p.m.</span>
+<span class="badge tickets">$50.000</span>
+</div>
+<p class="sub" style="margin-top:9px">Máximo 4 entradas por orden.</p>
+<div style="margin-top:15px">
+<a class="btn" href="https://appfreeticket.com/eventos/la-logia-bogota" target="_blank" rel="noopener noreferrer">Ver LA LOGIA</a>
+</div>
+</div>
+
+<div class="card keep" style="margin-top:12px">
+<h2>Y me quedo</h2>
+<ul><li>Te aviso cuando LA LOGIA vuelva a tener fecha.</li><li>Te busco entradas de lo que salga en tu ciudad, sin el filtro roto de la API.</li><li>Te armo la orden y te paso el link de pago; el pago lo haces tú en Mercado Pago.</li></ul>
+</div></div></body></html>
