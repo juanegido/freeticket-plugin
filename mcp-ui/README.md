@@ -2,7 +2,7 @@
 
 `ROADMAP-AI-FIRST.md` defines mcp-ui as milestone 5 (B2B) plus the `mcp-ui B2C`
 block of milestone 8. **Every checkbox in both is empty.** This is an
-implementation of them: ten renders across the two brand surfaces, the `withUi`
+implementation of them: eleven renders across the two brand surfaces, the `withUi`
 helper the roadmap specifies, fixtures, snapshot tests, and a preview gallery you
 can open without credentials or a running MCP server.
 
@@ -32,12 +32,20 @@ reviewing a change needs no toolchain at all.
 | `public-events-list` | `public_events_list` | stage |
 | `public-order` | `public_orders_create` / `public_orders_get` | stage |
 | `roast-verdict` | `freeticket-roast` (skill, not an API tool) | stage |
+| `logia-scorecard` | `freeticket-roast` · modo batalla | stage |
 
 `roast-verdict` is the odd one out: it renders a payload the **skill** composes,
 not an API response. Same rules apply — it may only show a show it read from the
 live catalogue, the evidence is quoted from that event's own `description`, and
 it deliberately has **no buy button**. The CTA opens the event page; the order is
 only ever created after an explicit confirmation through `freeticket-comprar`.
+
+`logia-scorecard` scores five axes that are all the **same magnitude** (0–4 of
+"how well made"), not five categories — so one hue at varying length, never a
+colour per axis. A rainbow there would imply the axes compete. It also cannot
+leak disqualified content: when an entry scores zero for attacking a trait, the
+payload carries the *category* and not the text, so the render has nothing to
+print.
 
 Two surfaces because design.md says so: `stage` (black) is B2C, `dashboard`
 (light) is B2B. Not a theme toggle — a fixed split by audience.

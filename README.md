@@ -2,7 +2,7 @@
 
 # freeticket-plugin
 
-**The four milestones FreeTicket's own public roadmap still lists as unbuilt — built. The buyer skill that blocks `@freeticket/mcp` 1.0.0, the Claude Code plugin meant to ship it, ten mcp-ui renders, and a roast agent for a catalogue made entirely of stand-up.**
+**The four milestones FreeTicket's own public roadmap still lists as unbuilt — built. The buyer skill that blocks `@freeticket/mcp` 1.0.0, the Claude Code plugin meant to ship it, eleven mcp-ui renders, and La LogIA — a roast-battle agent built on a show they are selling right now.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-07C2BA.svg)](./LICENSE)
 
@@ -13,8 +13,8 @@
 ## What this is
 
 FreeTicket publishes its AI roadmap in the open at
-[`AppFreeticket/ai-native`](https://github.com/AppFreeticket/ai-native). Two of
-its nine milestones are still empty boxes, and they're the last two:
+[`AppFreeticket/ai-native`](https://github.com/AppFreeticket/ai-native). Four of
+its milestones are still empty boxes:
 
 | Milestone | Status per their roadmap | Status in reality |
 |---|---|---|
@@ -25,7 +25,7 @@ its nine milestones are still empty boxes, and they're the last two:
 Hito 9's only dependency — the `public_*` MCP tools and the B2C contract — is
 already ✅ done. So the buyer skill was unblocked and unwritten.
 
-This repo builds all three:
+This repo builds all of them, plus one thing that isn't on the roadmap:
 
 - **[`skills/freeticket-comprar/`](./skills/freeticket-comprar/SKILL.md)** — the
   buyer skill (Hito 9). No credentials, no install: plain HTTP to the public B2C API.
@@ -34,8 +34,8 @@ This repo builds all three:
   concierge that roasts you into a ticket. Their catalogue is stand-up; a polite
   filter form is the wrong voice for a company whose shows are called
   `¡QUÉ HPUTA TERAPIA!`.
-- **[`mcp-ui/`](./mcp-ui)** — ten `ui://` renders across both brand surfaces,
-  the `withUi` helper, fixtures, 41 tests (Hito 5 + Hito 8). Run
+- **[`mcp-ui/`](./mcp-ui)** — eleven `ui://` renders across both brand surfaces,
+  the `withUi` helper, fixtures, 44 tests (Hito 5 + Hito 8). Run
   `npx tsx scripts/render-previews.ts` and open `preview/` — no MCP server or
   credentials needed to review it.
 
@@ -147,16 +147,17 @@ skills/freeticket-roast/
   references/
     roast-rules.md     # register, rhythm, guardrails, the stop rule
     matching.md        # evidence-based taste -> show matching
+    logia.md           # La LogIA battle mode: rubric, moderation, prize, retention
 mcp-ui/                # Hito 5 + Hito 8 — see mcp-ui/README.md
   src/ui/
     tokens.ts          # design.md tokens, both surfaces, single source
     shell.ts           # self-contained document shell
     format.ts          # COP whole units + IANA-zone dates
     with-ui.ts         # withUi(): attaches ui:// without touching the payload
-    renders/           # 8 render modules, 10 states
+    renders/           # 9 render modules, 11 states
   fixtures/            # fixed payloads (provenance documented)
   preview/             # committed HTML + gallery — open, no toolchain
-  test/                # 41 tests: snapshots + design.md invariants
+  test/                # 44 tests: snapshots + design.md invariants
 findings/
   repro-city-filter.sh # standalone, read-only repro
   CONTRACT-GAPS-rows.md# drop-in rows for their ledger
@@ -205,6 +206,48 @@ real date, you sold with shame rather than with a reason.
 
 A comedy company knows exactly how fast this goes wrong. That's the part worth
 getting right.
+
+## La LogIA — the battle mode
+
+`LA LOGIA` is a **live show on FreeTicket right now**: `la-logia-bogota`, Boom
+Stand Up Bar, Saturday 29 August, $50.000, **146 of its seats still unsold**, max
+4 per order. So this isn't a concept — it's a growth mechanic for a specific SKU
+they need to fill.
+
+The format's own description writes the spec:
+
+> "Desde México, creado por Tío Robert… una variación de la stand-up cuya esencia
+> es **el homenaje a través del bullying**. Las mejores plumas de la stand-up
+> Colombiana hacen roast a sus colegas **luego de ver su material**."
+
+Both halves are load-bearing. *"Luego de ver su material"* means the agent's
+questions aren't a UX step — studying you first **is** the format. And *"homenaje
+a través del bullying"* means the warmth requirement isn't imported ethics, it's
+fidelity: a roast that reads as contempt is off-format.
+
+The fan roasts back, and the entry is scored on five published axes —
+especificidad, giro, economía, callback, cariño. **Identity attacks score the
+whole entry at zero**, not fewer points, because in a roast battle punching at
+something someone didn't choose is the *lazy* move. The rubric rewards craft, so
+the moderation policy and the comedy standard are the same policy.
+
+The funnel is FreeTicket's own origin story, retold as an agent — compare
+[`/nosotros`](https://appfreeticket.com/nosotros): *"Primero, una app para
+nuestros fans… Luego, membresías… Con el tiempo, una comunidad de verdad."*
+Hook (free, shareable) → ticket → **you keep the agent**. That last step is the
+one their thesis actually needs: *"llenar un evento no es vender tickets — es
+construir una comunidad que quiera volver."*
+
+Two honest limits, both marked in the spec rather than faked:
+
+- **Prizes need a workspace key.** Granting a comp is `POST /sales`, a code is
+  `POST /discounts` — both B2B. Without one the mode runs **exhibition**: real
+  scoring, real recommendation, no prize, and it says so.
+- **"Recuérdame mis entradas" is one credential model away.** `GET /customer/me`
+  and `GET /customer/tickets` exist in the live 1.5.0 contract, but need an
+  enterprise service key plus an SSO `X-Customer-Session`. A third party can't
+  build the memory half today — which is itself worth knowing, and is filed as a
+  ledger row.
 
 ## Notes for whoever reviews this
 

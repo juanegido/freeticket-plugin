@@ -131,6 +131,44 @@ export interface RoastVerdict {
 }
 
 /**
+ * Tarjeta de puntuación del modo batalla de La LogIA.
+ *
+ * `fanLine` solo viene cuando la entrada **puntuó**. Si fue descalificada, el
+ * payload trae `disqualified` y NO la línea: la regla de moderación es no
+ * repetir nunca el contenido descalificado, ni siquiera para explicar el fallo.
+ * El render no puede violarla porque no recibe el texto.
+ */
+export interface LogiaScorecard {
+	round: number;
+	/** La línea del fan, solo si puntuó. Ausente si fue descalificada. */
+	fanLine?: string;
+	/** Motivo por categoría, nunca citando el contenido. */
+	disqualified?: { reason: string };
+	scores: { axis: string; value: number; note: string }[];
+	/** 0–20. El render no lo recalcula: lo puntúa la skill. */
+	total: number;
+	/** La respuesta del agente al cierre de la ronda. */
+	verdict: string;
+	/**
+	 * Sin credencial de workspace el modo corre en exhibición y esto va en
+	 * `none` — se dice, no se insinúa un premio que no existe.
+	 */
+	prize: { kind: "none" | "discount" | "comp"; label: string };
+	show: {
+		slug: string;
+		name: string;
+		city: string | null;
+		startsAt: string | null;
+		timezone: string;
+		priceFrom: number | null;
+		currency: string;
+		maxPerOrder: number | null;
+	};
+	/** Lo que el agente sí puede hacer si se queda. Solo capacidades reales. */
+	keepAgent: string[];
+}
+
+/**
  * Preview de una operación destructiva. No es una respuesta de la API: lo arma
  * el tool con lo que YA leyó, para mostrar qué se va a borrar/reembolsar antes
  * de confirmar. El render no decide nada — solo muestra.

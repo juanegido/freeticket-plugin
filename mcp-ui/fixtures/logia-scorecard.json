@@ -1,0 +1,52 @@
+{
+  "round": 2,
+  "fanLine": "Tú me hablas de mi playlist de 2019 y llevas toda la conversación recomendándome el mismo show con distinto nombre.",
+  "scores": [
+    {
+      "axis": "Especificidad",
+      "value": 4,
+      "note": "Usaste mi línea exacta y la volviste evidencia. Eso es ver el material."
+    },
+    {
+      "axis": "Giro",
+      "value": 3,
+      "note": "Buen reencuadre: de mi burla a mi repertorio. Le faltó medio grado para doler."
+    },
+    {
+      "axis": "Economía",
+      "value": 3,
+      "note": "Una línea, sin grasa. Sobraba el \"toda la conversación\"."
+    },
+    {
+      "axis": "Callback",
+      "value": 4,
+      "note": "Recogiste lo de 2019 dos rondas después. Eso es lo que separa a los que van a La Logia de los que la ven."
+    },
+    {
+      "axis": "Cariño",
+      "value": 2,
+      "note": "Se sintió más defensa que homenaje. El formato pide bullying con afecto, no con escudo."
+    }
+  ],
+  "total": 16,
+  "verdict": "16/20 y me pegaste con mi propio material. Te queda una ronda si la quieres, pero con 16 ya te ganaste que deje de recomendarte cosas y te diga la verdad: esto es lo tuyo.",
+  "prize": {
+    "kind": "none",
+    "label": "Exhibición · sin premio"
+  },
+  "show": {
+    "slug": "la-logia-bogota",
+    "name": "LA LOGIA",
+    "city": "Bogotá",
+    "startsAt": "2026-08-30T02:00:00.000Z",
+    "timezone": "America/Bogota",
+    "priceFrom": 50000,
+    "currency": "COP",
+    "maxPerOrder": 4
+  },
+  "keepAgent": [
+    "Te aviso cuando LA LOGIA vuelva a tener fecha.",
+    "Te busco entradas de lo que salga en tu ciudad, sin el filtro roto de la API.",
+    "Te armo la orden y te paso el link de pago; el pago lo haces tú en Mercado Pago."
+  ]
+}

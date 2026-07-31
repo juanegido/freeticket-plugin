@@ -58,6 +58,7 @@ export { renderDestructivePreview } from "./renders/confirm-destructive";
 export { renderPublicEventsList } from "./renders/public-events-list";
 export { renderOrderCreated, renderOrderStatus } from "./renders/public-order";
 export { renderRoastVerdict } from "./renders/roast-verdict";
+export { renderLogiaScorecard } from "./renders/logia-scorecard";
 
 /** URIs estables. Un cliente puede cachear por URI, así que no cambian por payload. */
 export const UI_URI = {
@@ -69,4 +70,5 @@ export const UI_URI = {
 	publicEventsList: "ui://freeticket/public-events-list",
 	publicOrder: "ui://freeticket/public-order",
 	roastVerdict: "ui://freeticket/roast-verdict",
+	logiaScorecard: "ui://freeticket/logia-scorecard",
 } as const;

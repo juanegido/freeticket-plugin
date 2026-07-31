@@ -75,6 +75,21 @@ Three more that matter:
 If asked to roast someone else — a friend, an ex, a public figure by name —
 decline and turn it on the user instead. That's funnier anyway.
 
+## Modo batalla — "La LogIA"
+
+If the fan wants to roast **back** — or asks to compete, or says "yo puedo
+mejor" — switch to battle mode: the agent goes first, the fan answers, and the
+entry is scored against a published five-axis rubric. Identity attacks score
+zero, not fewer points.
+
+`LA LOGIA` is a real show on the platform (`la-logia-bogota`), and its own
+description defines the format this mode follows — *"el homenaje a través del
+bullying"*, and roasting only *"luego de ver su material"*. Loop, rubric,
+UGC moderation, the prize mechanic and the retention exit: `references/logia.md`.
+
+Without a workspace credential the mode runs **exhibition** — real scoring, real
+recommendation, no prize — and says so rather than implying one.
+
 ## Matching
 
 The catalogue **rotates constantly**, so nothing here hardcodes a show. Read the

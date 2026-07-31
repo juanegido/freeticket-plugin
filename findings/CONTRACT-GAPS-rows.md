@@ -19,6 +19,8 @@ Formato y estados calcados de la tabla existente (`identified` · `requested` ·
 | **`ReportTimeseriesRow` no trae `currency`** (a diferencia de `ReportSummary`, que sí). Un render de serie temporal no puede etiquetar su propio eje: o inventa "COP" y le miente al organizador que cobra en USD/MXN, o muestra números sin divisa. `mcp-ui/src/ui/renders/reports-timeseries.ts` elige lo segundo | `GET /reports/timeseries` — agregar `currency` a la fila (o un `meta` con la divisa del workspace) | B2B | mcp `reports_timeseries` + su render mcp-ui | — | identified |
 | **`PublicEventSummary` no trae `timezone`**, solo `nextDate` en UTC. Como 47 de 50 eventos del catálogo caen en otro día calendario en UTC que en hora local, una tarjeta de catálogo **estructuralmente no puede** mostrar la fecha correcta con ese payload: hace falta un request extra por evento a `/events/{slug}`. `renderPublicEventsList` recibe la zona por parámetro (default `America/Bogota`) y lo declara en el pie | `GET /public/events` — agregar `timezone` al summary, o un label ya localizado | B2C (`/api/public`) | mcp `public_events_list` + su render mcp-ui, skill `freeticket-comprar` | — | identified |
 
+| **No hay modelo de credencial para un agente de fan.** `GET /customer/me` y `GET /customer/tickets` existen en el contrato vivo (1.5.0) y son exactamente la superficie "mis entradas" que necesita un agente de comprador — pero exigen **API key de servicio enterprise** + header `X-Customer-Session` del canje SSO headless. Un tercero no puede construir "recuérdame mis eventos" sin ser enterprise. Es el cuello de botella de la mitad de retención de cualquier agente B2C | `GET /public/customer/*` con auth del propio comprador (device flow como `ft login`, o el `session_token` del SSO sin la key enterprise) | B2C (`/api/public`) | skill `freeticket-roast` (La LogIA), `freeticket-comprar` | — | identified |
+
 <!-- Insertar arriba de la línea de endpoint-requester, ordenadas por prioridad. -->
 
 ---
@@ -56,6 +58,26 @@ marca 0.9.0 como publicado. Eso deja el `.mcp.json` del hito 6
 `POST /mcp/public` (0.10.0) sí funciona sin credenciales y es hoy el único camino
 MCP sin instalación. `freeticket-comprar` igual no depende del MCP: habla HTTP
 plano contra `/api/public`, así que funciona con o sin publicación en npm.
+
+## Nota sobre drift del contrato B2B en `freeticket-mcp`
+
+El `openapi.json` vendorizado en `freeticket-mcp` está en **1.4.0 (39 paths)**
+mientras el vivo es **1.5.0 (44 paths)**. Faltan cinco, y no son cualquiera:
+
+```
+/api-keys
+/api-keys/{id}
+/api/customer-auth/enterprise-exchange
+/customer/me
+/customer/tickets
+```
+
+Las tres últimas son justo la superficie **de cara al fan** — la que haría posible
+un agente de comprador con memoria. El agente `contract-sync` existe para esto y
+la regla dice "`contract-sync` antes de cada ola"; basta con correr
+`pnpm sync-openapi` y regenerar. Ningún path desapareció, así que el drift es
+solo de adición: nada roto, pero el mcp no puede exponer tools que no sabe que
+existen.
 
 ## Nota sobre el clone de `ai-native`
 

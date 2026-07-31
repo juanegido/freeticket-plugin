@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 
 import {
 	renderDestructivePreview,
+	renderLogiaScorecard,
 	renderOrderCreated,
 	renderOrderStatus,
 	renderPublicEventsList,
@@ -98,6 +99,13 @@ const items: Item[] = [
 		html: renderRoastVerdict(fixture("roast-verdict.json")),
 	},
 	{
+		file: "logia-scorecard.html",
+		tool: "freeticket-roast · modo batalla",
+		surface: "stage",
+		note: "Cinco ejes, misma magnitud: un hue, no un color por eje. Cada nota con su razón. El premio se declara, no se insinúa.",
+		html: renderLogiaScorecard(fixture("logia-scorecard.json")),
+	},
+	{
 		file: "order-created.html",
 		tool: "public_orders_create",
 		surface: "stage",
@@ -158,7 +166,7 @@ iframe{width:100%;height:420px;border:1px solid #e0e0e0;border-radius:14px;backg
 }
 </style></head><body>
 <h1>mcp-ui · FreeTicket</h1>
-<p class="lede">Diez renders, dos superficies. Cada uno es una función pura
+<p class="lede">Once renders, dos superficies. Cada uno es una función pura
 <code>payload → HTML</code> autocontenido: sin requests externos, sin scripts, sin
 lógica de negocio. Los iframes necesitan <code>http://</code> —
 <code>python3 -m http.server -d preview 8080</code>.</p>

@@ -28,7 +28,7 @@ iframe{width:100%;height:420px;border:1px solid #e0e0e0;border-radius:14px;backg
 }
 </style></head><body>
 <h1>mcp-ui · FreeTicket</h1>
-<p class="lede">Diez renders, dos superficies. Cada uno es una función pura
+<p class="lede">Once renders, dos superficies. Cada uno es una función pura
 <code>payload → HTML</code> autocontenido: sin requests externos, sin scripts, sin
 lógica de negocio. Los iframes necesitan <code>http://</code> —
 <code>python3 -m http.server -d preview 8080</code>.</p>
@@ -96,6 +96,14 @@ lógica de negocio. Los iframes necesitan <code>http://</code> —
 </figcaption>
 <p>El roast es el gancho; la cita de la descripción del show es el argumento. Sin CTA de compra: la orden se confirma en el chat.</p>
 <iframe src="roast-verdict.html" loading="lazy" title="freeticket-roast"></iframe>
+</figure><figure>
+<figcaption>
+<code>freeticket-roast · modo batalla</code>
+<span class="s stage">stage</span>
+<a href="logia-scorecard.html" target="_blank" rel="noopener">abrir</a>
+</figcaption>
+<p>Cinco ejes, misma magnitud: un hue, no un color por eje. Cada nota con su razón. El premio se declara, no se insinúa.</p>
+<iframe src="logia-scorecard.html" loading="lazy" title="freeticket-roast · modo batalla"></iframe>
 </figure><figure>
 <figcaption>
 <code>public_orders_create</code>

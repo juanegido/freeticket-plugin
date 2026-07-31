@@ -12,6 +12,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import {
 	renderDestructivePreview,
+	renderLogiaScorecard,
 	renderOrderCreated,
 	renderOrderStatus,
 	renderPublicEventsList,
@@ -57,6 +58,7 @@ const RENDERS: [string, () => string][] = [
 	["public_orders_create", () => renderOrderCreated(fx("order-created.json"))],
 	["public_orders_get", () => renderOrderStatus(fx("order-status-paid.json"))],
 	["roast_verdict", () => renderRoastVerdict(fx("roast-verdict.json"))],
+	["logia_scorecard", () => renderLogiaScorecard(fx("logia-scorecard.json"))],
 ];
 
 describe("snapshots — payload fijo, HTML estable", () => {
