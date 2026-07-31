@@ -1,8 +1,8 @@
 <div align="center">
 
-# freeticket-comprar
+# freeticket-plugin
 
-**The buyer-side agent skill that FreeTicket's own roadmap lists as the last thing blocking `@freeticket/mcp` 1.0.0 — built, plus the Claude Code plugin that was supposed to ship it.**
+**The four milestones FreeTicket's own public roadmap still lists as unbuilt — built. The buyer skill that blocks `@freeticket/mcp` 1.0.0, the Claude Code plugin meant to ship it, ten mcp-ui renders, and a roast agent for a catalogue made entirely of stand-up.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-07C2BA.svg)](./LICENSE)
 
@@ -30,8 +30,12 @@ This repo builds all three:
 - **[`skills/freeticket-comprar/`](./skills/freeticket-comprar/SKILL.md)** — the
   buyer skill (Hito 9). No credentials, no install: plain HTTP to the public B2C API.
 - **[`.claude-plugin/`](./.claude-plugin)** — plugin + marketplace manifests (Hito 6).
-- **[`mcp-ui/`](./mcp-ui)** — nine `ui://` renders across both brand surfaces,
-  the `withUi` helper, fixtures, 38 tests (Hito 5 + Hito 8). Run
+- **[`skills/freeticket-roast/`](./skills/freeticket-roast/SKILL.md)** — a comedy
+  concierge that roasts you into a ticket. Their catalogue is stand-up; a polite
+  filter form is the wrong voice for a company whose shows are called
+  `¡QUÉ HPUTA TERAPIA!`.
+- **[`mcp-ui/`](./mcp-ui)** — ten `ui://` renders across both brand surfaces,
+  the `withUi` helper, fixtures, 41 tests (Hito 5 + Hito 8). Run
   `npx tsx scripts/render-previews.ts` and open `preview/` — no MCP server or
   credentials needed to review it.
 
@@ -134,20 +138,25 @@ GETs. Filling their production database with junk orders is not a demo.
   marketplace.json     # Hito 6: the marketplace entry
 .mcp.json              # Hito 6 spec verbatim: npx -y @freeticket/mcp
 skills/freeticket-comprar/
-  SKILL.md             # the skill
+  SKILL.md             # the buyer skill
   references/
     api.md             # verified contract + the city bug + the traps
     copy.md            # neutral-Spanish buyer copy templates
+skills/freeticket-roast/
+  SKILL.md             # roast -> diagnosis -> real show -> checkout
+  references/
+    roast-rules.md     # register, rhythm, guardrails, the stop rule
+    matching.md        # evidence-based taste -> show matching
 mcp-ui/                # Hito 5 + Hito 8 — see mcp-ui/README.md
   src/ui/
     tokens.ts          # design.md tokens, both surfaces, single source
     shell.ts           # self-contained document shell
     format.ts          # COP whole units + IANA-zone dates
     with-ui.ts         # withUi(): attaches ui:// without touching the payload
-    renders/           # 7 render modules, 9 states
+    renders/           # 8 render modules, 10 states
   fixtures/            # fixed payloads (provenance documented)
   preview/             # committed HTML + gallery — open, no toolchain
-  test/                # 38 tests: snapshots + design.md invariants
+  test/                # 41 tests: snapshots + design.md invariants
 findings/
   repro-city-filter.sh # standalone, read-only repro
   CONTRACT-GAPS-rows.md# drop-in rows for their ledger
@@ -160,11 +169,42 @@ findings/
 /plugin install freeticket
 ```
 
-Or just the skill, the way their existing two install:
+Or the skills on their own, the way their existing two install:
 
 ```bash
 npx skills add juanegido/freeticket-plugin@freeticket-comprar
 ```
+
+```bash
+npx skills add juanegido/freeticket-plugin@freeticket-roast
+```
+
+## Why a roast agent
+
+Because their catalogue is *entirely stand-up* — `GORDO Y FEO`,
+`¡QUÉ HPUTA TERAPIA!`, `SEVERAS LOCAS`, `Los Rookies` — and design.md asks for a
+jester register and "energía de backstage". A polite `ciudad / fecha / precio`
+filter is the wrong voice for that company.
+
+There's a real mechanic under the joke: **the roast is the qualifying interview.**
+Two or three questions produce material, the roast mocks the answers, and the
+flaw it lands on *is* the reason a specific show fits — quoted from that event's
+own description. `PENSÉ QUE ERA MÁS FÁCIL` sells itself with its own line:
+*"Solo estás aprendiendo a perder con más estilo."* A recommendation with
+evidence attached, wearing a costume.
+
+The half that took the actual work is the brakes, in
+[`references/roast-rules.md`](./skills/freeticket-roast/references/roast-rules.md):
+roast **choices, habits and excuses**, never body, race, gender, sexuality,
+disability, income or age — not ironically, not because the user asked for it,
+not because they said it about themselves first. Land warm, because *recocha* is
+intimacy and not contempt. Drop the persona entirely the moment self-deprecation
+stops reading as play. And never weaponise the roast for the sale — test it by
+deleting every joke, and if what's left doesn't still recommend a real show on a
+real date, you sold with shame rather than with a reason.
+
+A comedy company knows exactly how fast this goes wrong. That's the part worth
+getting right.
 
 ## Notes for whoever reviews this
 

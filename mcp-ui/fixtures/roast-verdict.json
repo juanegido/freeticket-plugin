@@ -1,0 +1,23 @@
+{
+  "lines": [
+    "Tres viernes seguidos \"descansando\". Eso ya no es descanso, parce, es mantenimiento.",
+    "Tu playlist no cambia desde 2019. No tienes gustos, tienes un búnker.",
+    "Y el gym arranca el lunes. ¿Cuál lunes? ¿De qué año?"
+  ],
+  "diagnosis": "Lo tuyo no es descanso ni es madurez. Te vendieron un plan, no salió, y todavía no lo has dicho en voz alta. Hay un show que es exactamente sobre eso.",
+  "show": {
+    "slug": "pense-que-era-mas-facil-bogota",
+    "name": "PENSÉ QUE ERA MÁS FÁCIL",
+    "evidence": "¿Crees que estás \"madurando\"? ¡Mentira! Solo estás aprendiendo a perder con más estilo.",
+    "city": "Bogotá",
+    "startsAt": "2026-08-09T02:30:00.000Z",
+    "timezone": "America/Bogota",
+    "priceFrom": 45000,
+    "currency": "COP"
+  },
+  "alternate": {
+    "slug": "31-y-todavia-sin-novia-bogota",
+    "name": "31 Y TODAVÍA SIN NOVIA",
+    "city": "Bogotá"
+  }
+}

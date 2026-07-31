@@ -1458,6 +1458,246 @@ td.num,th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric
 </div></div></body></html>"
 `;
 
+exports[`snapshots — payload fijo, HTML estable > roast_verdict 1`] = `
+"<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El veredicto · PENSÉ QUE ERA MÁS FÁCIL</title>
+<style>:root{
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --glow-yellow: 0 0 24px -4px #ffd10266, 0 0 8px -2px #ffd10240;
+  --glow-teal:   0 0 24px -4px #1ebbb266, 0 0 8px -2px #1ebbb240;
+  --glow-purple: 0 0 24px -4px #5615c166, 0 0 8px -2px #5615c140;
+
+  /* Series de datos. design.md: usar SIEMPRE estos, no inventar por serie. */
+  --chart-1: #ffd102;
+  --chart-2: #1ebbb2;
+  --chart-3: #5615c1;
+  --chart-4: #ff4d2e;
+  --chart-5: #999999;
+
+  /* Dominios de negocio — usar por significado, no por apariencia. */
+  --tickets: #1ebbb2;
+  --tickets-foreground: #070707;
+  --membresias: #5615c1;
+  --membresias-foreground: #ffffff;
+  --live: #ff4d2e;
+  --live-foreground: #ffffff;
+
+  --font-sans: Archivo, "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --background: #070707;
+  --foreground: #ffffff;
+  --card: #17181b;
+  --muted: #17181b;
+  --muted-foreground: #999999;
+  --border: #26272b;
+  --input: #17181b;
+  --primary: #ffd102;
+  --primary-foreground: #070707;
+  --accent: #1ebbb2;
+  --accent-foreground: #070707;
+  --ring: #1ebbb2;
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:20px;
+  background:var(--background);color:var(--foreground);
+  font-family:var(--font-sans);font-size:1rem;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-0.02em;line-height:.95}
+h1{font-size:clamp(1.35rem,4vw,1.75rem)}
+h2{font-size:1rem;letter-spacing:-0.01em;line-height:1.2}
+p{margin:0}
+.wrap{max-width:960px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:18px}
+.sub{color:var(--muted-foreground);font-size:.8125rem}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* Cards: rounded-lg (20px). Nunca pill. */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:16px;
+}
+.grid{display:grid;gap:12px}
+@media(min-width:560px){.grid.c2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:760px){.grid.c4{grid-template-columns:repeat(4,1fr)}}
+
+/* Stat tile — hero number. Sin plot, así que sin hover. */
+.tile .label{
+  font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--muted-foreground);font-weight:600;
+}
+.tile .value{
+  font-family:var(--font-mono);font-weight:700;
+  font-size:clamp(1.5rem,5vw,2rem);line-height:1.1;letter-spacing:-0.02em;
+  margin-top:6px;font-variant-numeric:tabular-nums;
+}
+.tile .foot{margin-top:4px;font-size:.75rem;color:var(--muted-foreground)}
+
+/* Badges/tags: pill. Colorean por dominio de negocio. */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px;border-radius:9999px;
+  font-size:.6875rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  white-space:nowrap;
+}
+.badge.tickets{background:var(--tickets);color:var(--tickets-foreground)}
+.badge.membresias{background:var(--membresias);color:var(--membresias-foreground)}
+.badge.live{background:var(--live);color:var(--live-foreground)}
+.badge.bad{background:var(--destructive);color:var(--destructive-foreground)}
+.badge.neutral{background:var(--muted);color:var(--muted-foreground);border:1px solid var(--border)}
+.badge svg{width:12px;height:12px;flex:none}
+
+/* Botón sólido: pill + glow en hover. 44px de target táctil. */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 22px;border:0;border-radius:9999px;
+  font-family:inherit;font-size:.9375rem;font-weight:700;cursor:pointer;
+  text-decoration:none;
+  background:var(--primary);color:var(--primary-foreground);
+  transition:box-shadow var(--dur-base) var(--ease),transform var(--dur-fast) var(--ease-spring);
+}
+.btn:hover{box-shadow:var(--glow-yellow)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.btn.teal{background:var(--tickets);color:var(--tickets-foreground)}
+.btn.teal:hover{box-shadow:var(--glow-teal)}
+
+/* Chart shell — lo ancho scrollea acá, no en el body. */
+.plot{overflow-x:auto;overscroll-behavior-x:contain}
+svg.chart{display:block;width:100%;height:auto;min-width:280px}
+svg.chart .grid-line{stroke:var(--border);stroke-width:1}
+svg.chart .axis{fill:var(--muted-foreground);font-size:10px;font-family:var(--font-mono)}
+svg.chart .mark{transition:opacity var(--dur-fast) var(--ease)}
+svg.chart:hover .mark{opacity:.45}
+svg.chart .mark:hover,svg.chart .mark:focus-visible{opacity:1;outline:none}
+svg.chart .mark-label{
+  fill:var(--foreground);font-size:10px;font-weight:700;
+  font-family:var(--font-mono);pointer-events:none;
+}
+
+/* Leyenda: presente siempre con >=2 series. La identidad nunca es solo color. */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.75rem}
+.legend .item{display:inline-flex;align-items:center;gap:7px;color:var(--muted-foreground)}
+.legend .swatch{width:10px;height:10px;border-radius:3px;flex:none}
+
+/* Barra apilada: 2px de gap de superficie entre segmentos (mark spec). */
+.stack{display:flex;height:16px;border-radius:9999px;overflow:hidden;background:var(--muted);gap:2px}
+.stack span{display:block;height:100%}
+
+/* Vista tabla — el relief obligatorio cuando el fill queda bajo 3:1. */
+details.data{margin-top:14px}
+details.data summary{
+  cursor:pointer;font-size:.75rem;color:var(--muted-foreground);
+  padding:8px 0;min-height:32px;
+}
+details.data summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.8125rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+th{font-size:.6875rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-foreground)}
+td.num,th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+.rows{display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}
+.hint{
+  margin-top:14px;padding:11px 14px;border-radius:var(--radius-md);
+  background:var(--muted);color:var(--muted-foreground);font-size:.8125rem;
+}
+.hint strong{color:var(--foreground)}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head><body><div class="wrap"><style>
+.stagewrap{position:relative;isolation:isolate}
+.orb{
+  position:absolute;z-index:-1;inset-inline-start:-90px;inset-block-start:-120px;
+  width:340px;height:340px;border-radius:9999px;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,var(--chart-3) 0%,transparent 68%);
+  opacity:.30;filter:blur(18px);
+}
+.orb2{
+  inset-inline-start:auto;inset-inline-end:-110px;inset-block-start:120px;
+  width:300px;height:300px;
+  background:radial-gradient(circle at 50% 50%,var(--chart-2) 0%,transparent 68%);
+  opacity:.22;
+}
+.kicker{
+  font-size:.6875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);
+}
+.roast{display:grid;gap:10px;margin:14px 0 20px}
+.roast p{
+  font-weight:900;letter-spacing:-0.02em;line-height:1.12;
+  font-size:clamp(1.125rem,3.6vw,1.5rem);
+}
+.roast p:last-child{color:var(--muted-foreground)}
+.turn{
+  font-size:1rem;line-height:1.45;padding-left:14px;
+  border-left:3px solid var(--primary);
+}
+.show{margin-top:18px}
+.show h2{font-size:clamp(1.25rem,4.4vw,1.625rem);font-weight:900;line-height:1;letter-spacing:-0.02em}
+blockquote.ev{
+  margin:12px 0 0;padding:12px 16px;border-radius:var(--radius-md);
+  background:var(--muted);color:var(--foreground);
+  font-style:italic;font-size:.9375rem;line-height:1.45;
+}
+blockquote.ev cite{
+  display:block;margin-top:7px;font-style:normal;font-size:.6875rem;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--muted-foreground);
+}
+.facts{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px}
+.alt{margin-top:16px;font-size:.8125rem;color:var(--muted-foreground)}
+.alt a{color:var(--accent);font-weight:700;text-decoration:none}
+.alt a:hover{text-decoration:underline}
+</style>
+<div class="stagewrap">
+<span class="orb" aria-hidden="true"></span>
+<span class="orb orb2" aria-hidden="true"></span>
+
+<div class="kicker">El veredicto</div>
+<div class="roast"><p>Tres viernes seguidos &quot;descansando&quot;. Eso ya no es descanso, parce, es mantenimiento.</p><p>Tu playlist no cambia desde 2019. No tienes gustos, tienes un búnker.</p><p>Y el gym arranca el lunes. ¿Cuál lunes? ¿De qué año?</p></div>
+<p class="turn">Lo tuyo no es descanso ni es madurez. Te vendieron un plan, no salió, y todavía no lo has dicho en voz alta. Hay un show que es exactamente sobre eso.</p>
+
+<div class="card show">
+<h2>PENSÉ QUE ERA MÁS FÁCIL</h2>
+<blockquote class="ev">¿Crees que estás &quot;madurando&quot;? ¡Mentira! Solo estás aprendiendo a perder con más estilo.<cite>De la descripción del show</cite></blockquote>
+<div class="facts">
+<span class="badge neutral">Bogotá</span>
+<span class="sub mono">sáb, 08 de ago, 9:30 p.m.</span>
+<span class="badge tickets">desde $45.000</span>
+</div>
+<div style="margin-top:16px">
+<a class="btn" href="https://appfreeticket.com/eventos/pense-que-era-mas-facil-bogota" target="_blank" rel="noopener noreferrer">Ver este show</a>
+</div>
+</div>
+
+<p class="alt">¿No te suena? La otra opción es
+<a href="https://appfreeticket.com/eventos/31-y-todavia-sin-novia-bogota" target="_blank" rel="noopener noreferrer">31 Y TODAVÍA SIN NOVIA</a> en Bogotá.</p>
+</div></div></body></html>"
+`;
+
 exports[`snapshots — payload fijo, HTML estable > tickets_access:refunded 1`] = `
 "<!doctype html>
 <html lang="es"><head><meta charset="utf-8">

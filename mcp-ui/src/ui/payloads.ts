@@ -104,6 +104,33 @@ export interface OrderStatusPayload {
 }
 
 /**
+ * Veredicto del `freeticket-roast`. Tampoco es respuesta de la API: lo compone
+ * la skill con el roast que escribió y el evento que YA leyó del catálogo en
+ * vivo. `evidence` es una cita literal de la `description` de ese evento — es lo
+ * que convierte la recomendación en un argumento y no en un chiste con link.
+ */
+export interface RoastVerdict {
+	/** El roast. Tres o cuatro líneas; el render no recorta ni reescribe. */
+	lines: string[];
+	/** El giro: por qué ese defecto apunta a ese show. */
+	diagnosis: string;
+	show: {
+		slug: string;
+		name: string;
+		/** Cita literal de la descripción del evento. */
+		evidence: string;
+		city: string | null;
+		startsAt: string | null;
+		/** Zona IANA de la función. Sin esto no se puede mostrar la hora. */
+		timezone: string;
+		priceFrom: number | null;
+		currency: string;
+	};
+	/** Segunda opción. Una, no cinco. */
+	alternate?: { slug: string; name: string; city: string | null };
+}
+
+/**
  * Preview de una operación destructiva. No es una respuesta de la API: lo arma
  * el tool con lo que YA leyó, para mostrar qué se va a borrar/reembolsar antes
  * de confirmar. El render no decide nada — solo muestra.

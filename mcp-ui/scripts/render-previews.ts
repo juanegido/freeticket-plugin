@@ -21,6 +21,7 @@ import {
 	renderReportsInventory,
 	renderReportsSummary,
 	renderReportsTimeseries,
+	renderRoastVerdict,
 	renderTicketAccess,
 } from "../src/ui/index";
 
@@ -90,6 +91,13 @@ const items: Item[] = [
 		html: renderPublicEventsList(fixture("public-events-list.json")),
 	},
 	{
+		file: "roast-verdict.html",
+		tool: "freeticket-roast",
+		surface: "stage",
+		note: "El roast es el gancho; la cita de la descripción del show es el argumento. Sin CTA de compra: la orden se confirma en el chat.",
+		html: renderRoastVerdict(fixture("roast-verdict.json")),
+	},
+	{
 		file: "order-created.html",
 		tool: "public_orders_create",
 		surface: "stage",
@@ -150,7 +158,7 @@ iframe{width:100%;height:420px;border:1px solid #e0e0e0;border-radius:14px;backg
 }
 </style></head><body>
 <h1>mcp-ui · FreeTicket</h1>
-<p class="lede">Nueve renders, dos superficies. Cada uno es una función pura
+<p class="lede">Diez renders, dos superficies. Cada uno es una función pura
 <code>payload → HTML</code> autocontenido: sin requests externos, sin scripts, sin
 lógica de negocio. Los iframes necesitan <code>http://</code> —
 <code>python3 -m http.server -d preview 8080</code>.</p>

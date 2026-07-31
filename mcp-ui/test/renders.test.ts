@@ -18,6 +18,7 @@ import {
 	renderReportsInventory,
 	renderReportsSummary,
 	renderReportsTimeseries,
+	renderRoastVerdict,
 	renderTicketAccess,
 	withUi,
 } from "../src/ui/index";
@@ -55,6 +56,7 @@ const RENDERS: [string, () => string][] = [
 	],
 	["public_orders_create", () => renderOrderCreated(fx("order-created.json"))],
 	["public_orders_get", () => renderOrderStatus(fx("order-status-paid.json"))],
+	["roast_verdict", () => renderRoastVerdict(fx("roast-verdict.json"))],
 ];
 
 describe("snapshots — payload fijo, HTML estable", () => {

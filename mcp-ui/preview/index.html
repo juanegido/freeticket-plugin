@@ -28,7 +28,7 @@ iframe{width:100%;height:420px;border:1px solid #e0e0e0;border-radius:14px;backg
 }
 </style></head><body>
 <h1>mcp-ui · FreeTicket</h1>
-<p class="lede">Nueve renders, dos superficies. Cada uno es una función pura
+<p class="lede">Diez renders, dos superficies. Cada uno es una función pura
 <code>payload → HTML</code> autocontenido: sin requests externos, sin scripts, sin
 lógica de negocio. Los iframes necesitan <code>http://</code> —
 <code>python3 -m http.server -d preview 8080</code>.</p>
@@ -88,6 +88,14 @@ lógica de negocio. Los iframes necesitan <code>http://</code> —
 </figcaption>
 <p>Catálogo B2C con datos reales del 29 jul. Portadas dibujadas: cero requests externos.</p>
 <iframe src="public-events-list.html" loading="lazy" title="public_events_list"></iframe>
+</figure><figure>
+<figcaption>
+<code>freeticket-roast</code>
+<span class="s stage">stage</span>
+<a href="roast-verdict.html" target="_blank" rel="noopener">abrir</a>
+</figcaption>
+<p>El roast es el gancho; la cita de la descripción del show es el argumento. Sin CTA de compra: la orden se confirma en el chat.</p>
+<iframe src="roast-verdict.html" loading="lazy" title="freeticket-roast"></iframe>
 </figure><figure>
 <figcaption>
 <code>public_orders_create</code>
